@@ -1,0 +1,25 @@
+{
+  "name": "Devi Automation Solutions — YouTube Content Studio",
+  "short_name": "Devi YT Studio",
+  "description": "Offline-ready YouTube & AI Content Automation Studio by Devi Automation Solutions (Tamil + English).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#021E4D",
+  "theme_color": "#021E4D",
+  "orientation": "any",
+  "lang": "ta",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
