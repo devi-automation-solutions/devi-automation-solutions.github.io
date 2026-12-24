@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ta" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#021E4D">
+  <meta name="description" content="Offline-ready YouTube &amp; AI Content Automation Studio by Devi Automation Solutions — script templates, Google Flow / Muse AI scene prompts, thumbnail generator, SEO builder, and upload checklist in Tamil &amp; English.">
+  <title>Devi Automation Solutions — YouTube &amp; AI Content Studio</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand-card">
+        <img src="./assets/devi-logo.jpg" alt="Devi Automation Solutions Logo" class="brand-logo-img" id="sidebar-logo">
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-view="pipeline" id="nav-pipeline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="14" rx="1"/></svg>
+          <span data-i18n="navPipeline">ஐடியா போர்டு</span>
+        </button>
+        <button class="nav-btn" data-view="script" id="nav-script">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+          <span data-i18n="navScript">ஸ்கிரிப்ட் &amp; Prompts</span>
+        </button>
+        <button class="nav-btn" data-view="seo" id="nav-seo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/><line x1="3" y1="21" x2="21" y2="21"/></svg>
+          <span data-i18n="navSeo">SEO &amp; தம்நெயில்</span>
+        </button>
+        <button class="nav-btn" data-view="checklist" id="nav-checklist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span data-i18n="navChecklist">அப்லோட் சரிபார்ப்பு</span>
+        </button>
+        <button class="nav-btn" data-view="export" id="nav-export">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="navExport">Export &amp; Backup</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="services-list">
+          <span class="service-chip">Industrial Automation</span>
+          <span class="service-chip">Home Automation</span>
+          <span class="service-chip">AI &amp; IIoT</span>
+          <span class="service-chip">Smart Agriculture</span>
+        </div>
+        <a href="mailto:deviautomationsolutions@gmail.com" class="footer-email">deviautomationsolutions@gmail.com</a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <div class="brand-accent-strip"></div>
+      <header class="topbar">
+        <div class="topbar-brand-mobile">
+          <img src="./assets/devi-logo.jpg" alt="Devi Automation Solutions" id="mobile-logo">
+        </div>
+        <div class="topbar-title-wrap">
+          <h1 class="page-title" id="page-title" data-i18n="appTitle">YouTube &amp; AI Content Studio</h1>
+          <p class="page-subtitle" data-i18n="appSubtitle">Devi Automation Solutions • Offline-Ready Content Automation</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-accent btn-sm hidden" id="install-app-btn" title="Install App">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="btnInstall">Install</span>
+          </button>
+          <button class="icon-btn" id="lang-toggle-btn" title="Switch Language">
+            <span id="lang-label">EN / த</span>
+          </button>
+          <button class="icon-btn" id="theme-toggle-btn" title="Toggle Dark/Light Theme" aria-label="Toggle theme">
+            <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Active Video Selector Bar -->
+        <section class="project-selector-bar" aria-label="Active video project">
+          <div class="project-selector-left">
+            <label for="active-project-select" data-i18n="activeVideo">தற்போதைய வீடியோ:</label>
+            <select id="active-project-select"></select>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent btn-sm" id="open-new-idea-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span data-i18n="btnNewIdea">புதிய வீடியோ</span>
+            </button>
+            <button class="btn btn-outline btn-sm" id="quick-export-md-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="btnExportPack">Pack Export</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- VIEW 1: Pipeline Board -->
+        <section class="view-panel active" id="view-pipeline">
+          <div class="kpi-grid" id="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label" data-i18n="kpiTotal">மொத்த வீடியோக்கள்</div>
+              <div class="kpi-value" id="kpi-total">0</div>
+            </div>
+            <div class="kpi-card accent">
+              <div class="kpi-label" data-i18n="kpiActive">தயாரிப்பில்</div>
+              <div class="kpi-value" id="kpi-progress">0</div>
+            </div>
+            <div class="kpi-card success">
+              <div class="kpi-label" data-i18n="kpiUploaded">அப்லோட் ஆனவை</div>
+              <div class="kpi-value" id="kpi-uploaded">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" data-i18n="kpiScenes">AI Scenes</div>
+              <div class="kpi-value" id="kpi-scenes">0</div>
+            </div>
+          </div>
+
+          <div class="pipeline-board" id="pipeline-board"></div>
+        </section>
+
+        <!-- VIEW 2: Script & Scene Prompts -->
+        <section class="view-panel" id="view-script">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" data-i18n="scriptHeader">ஸ்கிரிப்ட் &amp; Google Flow / Muse AI Scene Prompts</h2>
+                <p class="card-desc" data-i18n="scriptDesc">ஒவ்வொரு காட்சிக்கும் narration மற்றும் AI video/image prompt-ஐ ஒரே click-ல் copy செய்யுங்கள்.</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" id="apply-template-btn" data-i18n="btnApplyTemplate">Brand Template நிரப்பு</button>
+                <button class="btn btn-outline btn-sm" id="copy-all-prompts-btn" data-i18n="btnCopyAllPrompts">எல்லா Prompts Copy</button>
+                <button class="btn btn-accent btn-sm" id="add-scene-btn" data-i18n="btnAddScene">+ Scene சேர்</button>
+              </div>
+            </div>
+            <div class="scene-list" id="scene-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: SEO & Thumbnail Studio -->
+        <section class="view-panel" id="view-seo">
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="seoTitle">YouTube SEO Details</h2>
+                  <p class="card-desc" data-i18n="seoDesc">Title, Description (download link உடன்), Tags &amp; Hashtags தயாரிக்கவும்.</p>
+                </div>
+              </div>
+              <div class="field" style="margin-bottom:12px;">
+                <label for="seo-video-title" data-i18n="lblYtTitle">YouTube Title</label>
+                <input type="text" id="seo-video-title" maxlength="100">
+                <div class="char-hint"><span id="title-char-count">0</span> / 100</div>
+              </div>
+              <div class="field" style="margin-bottom:12px;">
+                <label for="seo-download-link" data-i18n="lblDownloadLink">Public Download / App Link</label>
+                <input type="text" id="seo-download-link" placeholder="https://github.com/... or https://...">
+              </div>
+              <div class="field" style="margin-bottom:12px;">
+                <label for="seo-description" data-i18n="lblDescription">SEO Description</label>
+                <textarea id="seo-description" rows="8"></textarea>
+              </div>
+              <div class="field" style="margin-bottom:12px;">
+                <label for="seo-tags" data-i18n="lblTags">Tags (comma separated)</label>
+                <input type="text" id="seo-tags">
+              </div>
+              <div class="field" style="margin-bottom:14px;">
+                <label for="seo-hashtags" data-i18n="lblHashtags">Hashtags</label>
+                <input type="text" id="seo-hashtags">
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" id="auto-build-desc-btn" data-i18n="btnAutoDesc">Auto Brand Description</button>
+                <button class="btn btn-accent btn-sm" id="copy-seo-btn" data-i18n="btnCopySeo">Description Copy</button>
+                <button class="btn btn-outline btn-sm" id="copy-tags-btn" data-i18n="btnCopyTags">Tags Copy</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="thumbTitle">1280×720 Thumbnail Studio</h2>
+                  <p class="card-desc" data-i18n="thumbDesc">Devi Automation Solutions official logo &amp; brand colors உடன் PNG download செய்யுங்கள்.</p>
+                </div>
+              </div>
+              <div class="thumb-canvas-wrap" style="margin-bottom:14px;">
+                <canvas id="thumbnail-canvas" width="1280" height="720"></canvas>
+              </div>
+              <div class="form-grid" style="margin-bottom:14px;">
+                <div class="field">
+                  <label for="thumb-badge" data-i18n="lblThumbBadge">Top Badge</label>
+                  <input type="text" id="thumb-badge" value="FREE TOOL • TAMIL">
+                </div>
+                <div class="field">
+                  <label for="thumb-line1" data-i18n="lblThumbLine1">Headline Line 1</label>
+                  <input type="text" id="thumb-line1" value="AI AUTOMATION">
+                </div>
+                <div class="field">
+                  <label for="thumb-line2" data-i18n="lblThumbLine2">Headline Line 2 (Orange)</label>
+                  <input type="text" id="thumb-line2" value="FULL WORKFLOW">
+                </div>
+                <div class="field">
+                  <label for="thumb-sub" data-i18n="lblThumbSub">Subtitle / CTA</label>
+                  <input type="text" id="thumb-sub" value="Windows + Android • Step by Step">
+                </div>
+                <div class="field">
+                  <label for="thumb-theme" data-i18n="lblThumbTheme">Background Style</label>
+                  <select id="thumb-theme">
+                    <option value="navy">Deep Navy (#021E4D)</option>
+                    <option value="split">Navy + Orange Split</option>
+                    <option value="light">Clean White Corporate</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-accent" id="download-thumb-btn" data-i18n="btnDownloadThumb">Thumbnail PNG Download</button>
+                <button class="btn btn-outline btn-sm" id="redraw-thumb-btn" data-i18n="btnRefreshThumb">Preview Refresh</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: Upload Checklist -->
+        <section class="view-panel" id="view-checklist">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" data-i18n="checkTitle">YouTube Upload சரிபார்ப்பு பட்டியல்</h2>
+                <p class="card-desc"><span id="checklist-percent">0%</span> <span data-i18n="checkDone">முடிந்தது</span></p>
+              </div>
+              <button class="btn btn-outline btn-sm" id="reset-checklist-btn" data-i18n="btnResetCheck">Reset</button>
+            </div>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="checklist-progress-bar"></div>
+            </div>
+            <div class="checklist-items" id="checklist-items"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: Export & Backup -->
+        <section class="view-panel" id="view-export">
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="exportTitle">Video Pack Export</h2>
+                  <p class="card-desc" data-i18n="exportDesc">தேர்ந்தெடுத்த வீடியோவிற்கான script, AI prompts &amp; SEO-ஐ file-ஆக download செய்யுங்கள்.</p>
+                </div>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn btn-primary" id="export-md-btn" data-i18n="btnDlMd">Download script-pack.md</button>
+                <button class="btn btn-accent" id="export-prompts-btn" data-i18n="btnDlPrompts">Download ai-prompts.txt</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="backupTitle">App Backup &amp; Restore (JSON)</h2>
+                  <p class="card-desc" data-i18n="backupDesc">எல்லா ideas, scripts &amp; settings-ஐ லேப்டாப் ↔ போன் இடையே மாற்றிக் கொள்ளலாம்.</p>
+                </div>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                <button class="btn btn-success" id="backup-json-btn" data-i18n="btnBackupJson">Backup JSON Download</button>
+                <label class="btn btn-outline" style="margin:0;">
+                  <span data-i18n="btnRestoreJson">Restore JSON Import</span>
+                  <input type="file" id="restore-json-input" accept=".json,application/json" style="display:none;">
+                </label>
+                <button class="btn btn-danger btn-sm" id="delete-active-btn" data-i18n="btnDeleteVideo">தற்போதைய வீடியோ நீக்கு</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:8px;" data-i18n="installGuideTitle">Devi Automation Solutions — Windows &amp; Android Install Guide</h2>
+            <p class="card-desc" style="margin-bottom:10px;" data-i18n="installGuideBody">
+              • Windows Laptop: Open with Chrome/Edge → Click the Install icon in the address bar (or run PLAY.bat).<br>
+              • Android Phone: Open the live GitHub Pages HTTPS link in Chrome → Tap Menu (⋮) → Install app / Add to Home screen.<br>
+              • Android APK: Paste your live HTTPS URL into PWABuilder (pwabuilder.com) to generate a downloadable APK with zero heavy SDK setup.
+            </p>
+            <div class="services-list" style="margin-top:8px;">
+              <span class="badge navy">Industrial Automation</span>
+              <span class="badge orange">Home Automation</span>
+              <span class="badge navy">AI &amp; IIoT Solutions</span>
+              <span class="badge green">Smart Agriculture</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <div class="footer-tagline">
+          <span class="t-navy">SMART TECHNOLOGY.</span>
+          <span class="t-orange"> POWERFUL SOLUTIONS.</span>
+          <span class="t-green"> • BETTER TOMORROW.</span>
+        </div>
+        <div>DEVI AUTOMATION SOLUTIONS • <a href="mailto:deviautomationsolutions@gmail.com" style="color:inherit; font-weight:600;">deviautomationsolutions@gmail.com</a></div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button class="bnav-btn active" data-view="pipeline" id="bnav-pipeline">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="14" rx="1"/></svg>
+      <span data-i18n="bnavBoard">போர்டு</span>
+    </button>
+    <button class="bnav-btn" data-view="script" id="bnav-script">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+      <span data-i18n="bnavScript">ஸ்கிரிப்ட்</span>
+    </button>
+    <button class="bnav-btn" data-view="seo" id="bnav-seo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="14" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+      <span data-i18n="bnavSeo">SEO</span>
+    </button>
+    <button class="bnav-btn" data-view="checklist" id="bnav-checklist">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span data-i18n="bnavCheck">சரிபார்ப்பு</span>
+    </button>
+    <button class="bnav-btn" data-view="export" id="bnav-export">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span data-i18n="bnavExport">Export</span>
+    </button>
+  </nav>
+
+  <!-- New Video Modal -->
+  <div class="modal-backdrop" id="new-idea-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h2 class="card-title" id="modal-title" style="margin-bottom:14px;" data-i18n="modalNewTitle">புதிய YouTube வீடியோ சேர்</h2>
+      <form id="new-idea-form">
+        <div class="field" style="margin-bottom:12px;">
+          <label for="new-idea-title" data-i18n="lblIdeaTitle">வீடியோ தலைப்பு / Idea Title</label>
+          <input type="text" id="new-idea-title" required placeholder="e.g., Smart Home Automation in Tamil">
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="new-idea-category" data-i18n="lblCategory">சேவை / Category</label>
+            <select id="new-idea-category">
+              <option value="AI & IIoT Solutions">AI &amp; IIoT Solutions</option>
+              <option value="Industrial Automation">Industrial Automation</option>
+              <option value="Home Automation">Home Automation</option>
+              <option value="Smart Agriculture">Smart Agriculture</option>
+              <option value="Tech Tutorial">Tech Tutorial / App Promo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="new-idea-stage" data-i18n="lblStage">நிலை / Stage</label>
+            <select id="new-idea-stage">
+              <option value="idea">Idea</option>
+              <option value="scripted">Scripted</option>
+              <option value="visuals">Visuals Ready</option>
+              <option value="edited">Edited</option>
+              <option value="uploaded">Uploaded</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="new-idea-date" data-i18n="lblDate">Target Date</label>
+            <input type="date" id="new-idea-date">
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancel-modal-btn" data-i18n="btnCancel">ரத்து</button>
+          <button type="submit" class="btn btn-accent" data-i18n="btnCreate">உருவாக்கு</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
