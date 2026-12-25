@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DAS Billing Demo — Devi Automation Solutions</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;background:#f4f7fb;margin:0;padding:16px;color:#12233f}
+.card{max-width:720px;margin:auto;background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+h1{color:#0a2350;margin:0 0 4px;font-size:26px}.sub{color:#f57c00;font-weight:700;margin-bottom:16px}
+input,button{font-size:16px;padding:11px;border-radius:10px;border:1px solid #ccd6e4}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row input{flex:1;min-width:90px}
+button{background:#0a2350;color:#fff;border:0;cursor:pointer;font-weight:700}
+button.orange{background:#f57c00}button.green{background:#1faa55}
+table{width:100%;border-collapse:collapse;margin:16px 0}th,td{padding:9px;border-bottom:1px solid #e6ecf4;text-align:left}
+.total{font-size:22px;font-weight:800;text-align:right;color:#0a2350}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{flex:1}
+.note{color:#5a6b82;font-size:14px;margin-top:14px}
+@media print{.no-print{display:none}body{background:#fff}.card{box-shadow:none}}
+</style></head><body>
+<div class="card">
+<h1>DAS Billing Demo</h1><div class="sub">Devi Automation Solutions — AI &amp; Software Services</div>
+<div class="row no-print">
+<input id="customer" placeholder="Customer name">
+<input id="phone" placeholder="WhatsApp number (10 digit)">
+</div><br>
+<div class="row no-print">
+<input id="item" placeholder="Item name" style="flex:2">
+<input id="qty" type="number" value="1" min="1" style="flex:.6">
+<input id="price" type="number" placeholder="Price ₹" style="flex:.8">
+<button onclick="add()">+ Add</button>
+</div>
+<table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th><th class="no-print"></th></tr></thead>
+<tbody id="rows"></tbody></table>
+<div class="total">Total: ₹<span id="total">0</span></div>
+<div class="actions no-print">
+<button class="orange" onclick="window.print()">🖨 Print Bill</button>
+<button class="green" onclick="whatsapp()">💬 WhatsApp Bill</button>
+<button onclick="clearAll()">Clear</button>
+</div>
+<p class="note">Demo only — data stays in this browser. Full version: stock, daily report, GST, customer history. Enquiry: +91 95858 16378</p>
+</div>
+<script>
+let items=JSON.parse(localStorage.getItem('das-bill')||'[]');
+function save(){localStorage.setItem('das-bill',JSON.stringify(items));render()}
+function add(){const n=item.value.trim(),q=+qty.value||1,p=+price.value||0;if(!n||!p)return alert('Item name and price enter pannunga');items.push({n,q,p});item.value='';price.value='';qty.value=1;save()}
+function del(i){items.splice(i,1);save()}
+function render(){rows.innerHTML=items.map((x,i)=>`<tr><td>${x.n}</td><td>${x.q}</td><td>₹${x.p}</td><td>₹${x.q*x.p}</td><td class="no-print"><button onclick="del(${i})">✕</button></td></tr>`).join('');
+total.textContent=items.reduce((s,x)=>s+x.q*x.p,0)}
+function clearAll(){items=[];save()}
+function whatsapp(){const ph=phone.value.replace(/\D/g,'');if(ph.length<10)return alert('Customer WhatsApp number enter pannunga');
+const lines=items.map(x=>`${x.n} x${x.q} = ₹${x.q*x.p}`).join('\n');
+const msg=`*Devi Automation Solutions*\nBill for ${customer.value||'Customer'}\n\n${lines}\n\n*Total: ₹${total.textContent}*\nThank you!`;
+open(`https://wa.me/91${ph.slice(-10)}?text=${encodeURIComponent(msg)}`)}
+render();
+</script></body></html>
