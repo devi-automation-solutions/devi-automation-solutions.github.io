@@ -16,7 +16,7 @@ let ph=(t%(Math.PI*2))/(Math.PI*2);let a,b;if(ph<0.3){a=-0.9+ph*2;b=0.8-ph;}else
 let bx=300,by=280,x1=bx+Math.sin(a)*110,y1=by-Math.cos(a)*110,x2=x1+Math.sin(a+b)*90,y2=y1-Math.cos(a+b)*90;
 x.strokeStyle='#f58220';x.lineWidth=20;x.lineCap='round';x.beginPath();x.moveTo(bx,by);x.lineTo(x1,y1);x.lineTo(x2,y2);x.stroke();
 x.fillStyle='#f58220';x.beginPath();x.arc(bx,by,18,0,7);x.arc(x1,y1,13,0,7);x.fill();
-x.fillStyle='#0284c7';x.fillRect(x2-14,y2,28,24);
+x.fillStyle='#0284c7';x.fillRect(x2-14,y2,28,24);if(ph>0.25&&ph<0.8){x.fillStyle='#f58220';x.fillRect(x2-16,y2+24,32,28);}
 if(runing){t+=0.035;if(t>Math.PI*2){t=0;packed++;document.getElementById('count').textContent='Packed: '+packed;}}
 requestAnimationFrame(draw)}draw();
 function run(){runing=!runing}
