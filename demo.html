@@ -64,4 +64,11 @@ function load(){
 }
 function draw(){const c=chart.getContext('2d');c.clearRect(0,0,1100,180);c.strokeStyle='#f56512';c.lineWidth=3;c.beginPath();hist.forEach((v,i)=>{const x=i*(1100/59),y=170-((v-40)/70)*150;i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke();c.fillStyle='#0a2a5e';c.font='16px Arial';c.fillText('Machine 1 Temperature (live demo)',14,24);}
 load();setInterval(load,2000);
-</script></body></html>
+</script>
+<div id="langToggle" style="position:fixed;top:12px;right:12px;z-index:9999;background:#0a2a5e;border:2px solid #f26a1b;border-radius:999px;padding:6px 14px;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);font-family:system-ui">TA | EN</div>
+<script>
+(function(){var ta=true;var map={'Customer Chat Demo':'வாடிக்கையாளர் Chat Demo','Live Demo':'நேரடி Demo','Send':'அனுப்பு','Today':'இன்று','Bills':'பில்கள்','Sales':'விற்பனை','Low stock':'குறைந்த Stock','Home delivery?':'வீட்டு Delivery?','Monthly profit?':'மாத Profit?'};
+document.getElementById('langToggle').onclick=function(){ta=!ta;this.textContent=ta?'TA | EN':'EN | TA';document.querySelectorAll('h1,h2,h3,h4,p,button,a,span,div').forEach(function(e){if(e.children.length)return;var t=e.textContent.trim();if(!ta&&map[t])e.dataset.en=t,e.textContent=map[t];else if(ta&&e.dataset.en)e.textContent=e.dataset.en;});};
+})();
+</script>
+</body></html>
