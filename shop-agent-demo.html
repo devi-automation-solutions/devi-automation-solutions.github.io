@@ -21,7 +21,7 @@ if(q.includes('delivery')||q.includes('டெலிவரி'))return '🚚 Home
 if(q.includes('மணி')||q.includes('timing')||q.includes('open'))return '🕘 கடை காலை 9 மணி முதல் இரவு 9 மணி வரை, எல்லா நாளும் திறந்திருக்கும்.';
 if(q.includes('bill')||q.includes('பில்'))return '🧾 WhatsApp-லயே bill அனுப்புவோம். Order பண்ணுங்க!';
 if(q.includes('sales report'))return '📊 Today: 42 bills, ₹18,450 sales. Top item: அரிசி 25kg.';
-if(q.includes('low in stock'))return '⚠️ Low stock: சர்க்கரை (8kg), எண்ணெய் (12L). Reorder செய்யவும்.';
+if(q.includes('low in stock'))return '⚠️ Low stock: MCB 32A (6 pcs), PVC Pipe 20mm (15 pcs). Reorder செய்யவும்.';
 if(q.includes('profit'))return '💰 இந்த மாதம் profit: ₹1,24,500 (sales ₹6,80,000).';
 return 'நன்றி! இந்த demo-ல அரிசி, சர்க்கரை, எண்ணெய் விலை, delivery, timing கேட்கலாம். Real version-ல உங்க கடையின் எல்லா பொருளும் வரும்.'}
 function ask(q){add(q,'user');setTimeout(()=>add(reply(q),'bot'),400)}
