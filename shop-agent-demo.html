@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ta"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DAS AI Department Store Agent Demo | Devi Automation Solutions</title>
+<title>DAS AI Commercial Agent Demo | Devi Automation Solutions</title>
 <style>body{font-family:system-ui,sans-serif;margin:0;background:#0b1e3a;color:#fff}header{padding:20px;text-align:center;background:linear-gradient(135deg,#0b1e3a,#123a6d)}h1{margin:4px 0;font-size:24px}.orange{color:#f58220}main{max-width:640px;margin:auto;padding:16px}.card{background:#fff;color:#123;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 4px 18px rgba(0,0,0,.25)}#chat{height:320px;overflow:auto;border:1px solid #ddd;border-radius:10px;padding:10px;background:#f6f9ff}.msg{margin:8px 0;padding:9px 12px;border-radius:12px;max-width:85%}.bot{background:#e8f0fe}.user{background:#f58220;color:#fff;margin-left:auto;text-align:right}input{width:72%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px}button{padding:12px 16px;border:0;border-radius:10px;background:#0b1e3a;color:#fff;font-size:16px}.quick button{background:#eef3fb;color:#123;margin:4px;padding:8px 10px;font-size:14px}a{color:#f58220;font-weight:700}footer{text-align:center;padding:18px;font-size:14px}</style></head><body>
-<header><div style="font-weight:900;font-size:20px">DEVI <span class="orange">AUTOMATION SOLUTIONS</span></div><h1>🤖 DAS AI Department Store Agent — Live Demo</h1><p>Department Store-க்கான AI உதவியாளர் • AI assistant for department stores & supermarkets</p></header>
+<header><div style="font-weight:900;font-size:20px">DEVI <span class="orange">AUTOMATION SOLUTIONS</span></div><h1>🤖 DAS AI Commercial Agent — Live Demo</h1><p>Retail • Billing • Stock • Customer Assistant • AI assistant for retail, billing and stock</p></header>
 <main><div class="card"><h3>💬 Customer Chat Demo</h3><div id="chat"></div>
 <div class="quick"><button onclick="ask('அரிசி விலை என்ன?')">அரிசி விலை?</button><button onclick="ask('சர்க்கரை stock இருக்கா?')">சர்க்கரை stock?</button><button onclick="ask('Home delivery இருக்கா?')">Home delivery?</button><button onclick="ask('கடை எத்தனை மணிக்கு திறக்கும்?')">Timing?</button></div>
 <p><input id="q" placeholder="கேள்வி type பண்ணுங்க..."><button onclick="send()">Send</button></p>
@@ -12,7 +12,7 @@
 <script>
 const chat=document.getElementById('chat');
 function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
-add('🙏 வணக்கம்! நான் DAS AI Department Store Agent. விலை, stock, delivery பத்தி கேளுங்க.','bot');
+add('🙏 வணக்கம்! நான் DAS AI Commercial Agent. விலை, stock, delivery பத்தி கேளுங்க.','bot');
 function reply(q){q=q.toLowerCase();
 if(q.includes('அரிசி')||q.includes('rice'))return '🌾 அரிசி 1kg ₹52, 25kg bag ₹1,250. Stock இருக்கு ✅';
 if(q.includes('சர்க்கரை')||q.includes('sugar'))return '🍬 சர்க்கரை 1kg ₹45. Stock குறைவா இருக்கு, சீக்கிரம் வாங்குங்க ⚠️';
