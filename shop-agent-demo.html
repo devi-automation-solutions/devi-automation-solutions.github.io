@@ -3,7 +3,7 @@
 <style>body{font-family:system-ui,sans-serif;margin:0;background:#0b1e3a;color:#fff}header{padding:20px;text-align:center;background:linear-gradient(135deg,#0b1e3a,#123a6d)}h1{margin:4px 0;font-size:24px}.orange{color:#f58220}main{max-width:640px;margin:auto;padding:16px}.card{background:#fff;color:#123;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 4px 18px rgba(0,0,0,.25)}#chat{height:320px;overflow:auto;border:1px solid #ddd;border-radius:10px;padding:10px;background:#f6f9ff}.msg{margin:8px 0;padding:9px 12px;border-radius:12px;max-width:85%}.bot{background:#e8f0fe}.user{background:#f58220;color:#fff;margin-left:auto;text-align:right}input{width:72%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px}button{padding:12px 16px;border:0;border-radius:10px;background:#0b1e3a;color:#fff;font-size:16px}.quick button{background:#eef3fb;color:#123;margin:4px;padding:8px 10px;font-size:14px}a{color:#f58220;font-weight:700}footer{text-align:center;padding:18px;font-size:14px}</style></head><body>
 <header><div style="font-weight:900;font-size:20px">DEVI <span class="orange">AUTOMATION SOLUTIONS</span></div><h1>🤖 DAS AI Commercial Agent — Live Demo</h1><p>Retail • Billing • Stock • Customer Assistant • AI assistant for retail, billing and stock</p></header>
 <main><div class="card"><h3>💬 Customer Chat Demo</h3><div id="chat"></div>
-<div class="quick"><button onclick="ask('அரிசி விலை என்ன?')">அரிசி விலை?</button><button onclick="ask('சர்க்கரை stock இருக்கா?')">சர்க்கரை stock?</button><button onclick="ask('Home delivery இருக்கா?')">Home delivery?</button><button onclick="ask('கடை எத்தனை மணிக்கு திறக்கும்?')">Timing?</button></div>
+<div class="quick"><button onclick="ask('அரிசி விலை என்ன?')">அரிசி விலை?</button><button onclick="ask('Home delivery இருக்கா?')">Home delivery?</button><button onclick="ask(\'What is today\\'s sales report?\')">Today's sales?</button><button onclick="ask('Which products are low in stock?')">Low stock?</button><button onclick="ask('இந்த மாதம் profit எவ்வளவு?')">Monthly profit?</button></div>
 <p><input id="q" placeholder="கேள்வி type பண்ணுங்க..."><button onclick="send()">Send</button></p>
 <p style="font-size:13px;color:#555">Demo only — real version: உங்க கடை stock/price, WhatsApp order, daily sales report, low-stock alert.</p></div>
 <div class="card"><h3>📦 இன்றைய நிலை / Today</h3><p>🧾 Bills: <b>42</b> &nbsp; 💰 Sales: <b>₹18,450</b> &nbsp; ⚠️ Low stock: <b>சர்க்கரை, எண்ணெய்</b></p></div>
@@ -20,6 +20,9 @@ if(q.includes('எண்ணெய்')||q.includes('oil'))return '🛢️ எண
 if(q.includes('delivery')||q.includes('டெலிவரி'))return '🚚 Home delivery இருக்கு! ₹500 மேல order-க்கு free delivery, 5km வரை.';
 if(q.includes('மணி')||q.includes('timing')||q.includes('open'))return '🕘 கடை காலை 9 மணி முதல் இரவு 9 மணி வரை, எல்லா நாளும் திறந்திருக்கும்.';
 if(q.includes('bill')||q.includes('பில்'))return '🧾 WhatsApp-லயே bill அனுப்புவோம். Order பண்ணுங்க!';
+if(q.includes('sales report'))return '📊 Today: 42 bills, ₹18,450 sales. Top item: அரிசி 25kg.';
+if(q.includes('low in stock'))return '⚠️ Low stock: சர்க்கரை (8kg), எண்ணெய் (12L). Reorder செய்யவும்.';
+if(q.includes('profit'))return '💰 இந்த மாதம் profit: ₹1,24,500 (sales ₹6,80,000).';
 return 'நன்றி! இந்த demo-ல அரிசி, சர்க்கரை, எண்ணெய் விலை, delivery, timing கேட்கலாம். Real version-ல உங்க கடையின் எல்லா பொருளும் வரும்.'}
 function ask(q){add(q,'user');setTimeout(()=>add(reply(q),'bot'),400)}
 function send(){const i=document.getElementById('q');if(!i.value.trim())return;ask(i.value);i.value=''}
