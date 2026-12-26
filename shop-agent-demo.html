@@ -42,7 +42,7 @@ var en=window.DAS_LANG=='en';
 document.getElementById('q').placeholder=en?'Type your question...':'கேள்வி type பண்ணுங்க...';
 document.querySelectorAll('h3').forEach(function(h){if(en&&h.textContent.includes('இன்றைய'))h.textContent='📦 Today Status';if(!en&&h.textContent.includes('Today Status'))h.textContent='📦 இன்றைய நிலை / Today';if(en&&h.textContent.includes('Customer'))h.textContent='💬 Customer Chat Demo';});
 document.querySelectorAll('p').forEach(function(x){if(en&&x.textContent.includes('உங்க கடைக்கும்'))x.textContent='Want this AI Agent for your store?';if(!en&&x.textContent.includes('Want this AI'))x.textContent='உங்க கடைக்கும் இந்த AI Agent வேணுமா?';});
-var chat=document.getElementById('chat');if(chat){var d=document.createElement('div');d.className='msg bot';d.textContent=window.DAS_LANG=='en'?'Language changed to English. Ask me anything.':'மொழி Tamil-க்கு மாறிடுச்சு. கேள்வி கேளுங்க.';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+document.querySelectorAll('.msg.bot').forEach(function(m){if(en&&m.textContent.includes('வணக்கம்'))m.textContent='Hello! I am DAS AI Commercial Agent. Ask about price, stock, delivery.';if(!en&&m.textContent.includes('Hello! I am'))m.textContent='🙏 வணக்கம்! நான் DAS AI Commercial Agent. விலை, stock, delivery பத்தி கேளுங்க.';});var chat=document.getElementById('chat');if(chat){var d=document.createElement('div');d.className='msg bot';d.textContent=window.DAS_LANG=='en'?'Language changed to English. Ask me anything.':'மொழி Tamil-க்கு மாறிடுச்சு. கேள்வி கேளுங்க.';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
 };
 })();
 </script>
