@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAS Smart Agriculture Demo | Devi Automation Solutions</title>
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Arial,sans-serif;margin:0;background:linear-gradient(180deg,#eaf5ea,#f7faf5);color:#123}
+header{background:linear-gradient(135deg,#0b2a4a,#0b6e2f);color:#fff;padding:26px 16px;text-align:center}
+.logo{font-size:30px;font-weight:900;letter-spacing:1px}.logo span{color:#f58220}
+header h1{margin:8px 0 2px;font-size:26px}header p{margin:0;color:#ffd9a8}
+.badge{display:inline-block;background:#f58220;color:#fff;padding:4px 14px;border-radius:20px;font-size:13px;font-weight:bold;margin-top:10px}
+main{max-width:960px;margin:auto;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px #0b6e2f22;text-align:center;border-top:5px solid #0b6e2f}
+.card.orange{border-top-color:#f58220}.card.blue{border-top-color:#1976d2}.card.red{border-top-color:#c0392b}
+.icon{font-size:34px}.v{font-size:34px;font-weight:800;color:#0b2a4a}.l{color:#555;font-size:14px;margin-top:2px}
+.bar{height:12px;background:#e3ece3;border-radius:8px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#66bb6a,#0b6e2f);border-radius:8px;transition:width .8s}
+.bar.blue i{background:linear-gradient(90deg,#64b5f6,#1976d2)}
+.panel{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px #0b6e2f22;margin-top:16px}
+.panel h2{margin:0 0 10px;font-size:19px;color:#0b2a4a}
+button{background:linear-gradient(135deg,#0b6e2f,#2e9e57);color:#fff;border:0;padding:14px 28px;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer;margin:6px;box-shadow:0 4px 10px #0b6e2f44}
+button.off{background:linear-gradient(135deg,#c0392b,#e74c3c);box-shadow:0 4px 10px #c0392b44}
+button:active{transform:scale(.97)}
+.advice{background:#fff8e6;border-left:6px solid #f5c542;padding:14px;border-radius:10px;margin-top:16px;font-size:16px}
+.note{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px #0b6e2f22;margin-top:16px;line-height:1.7}
+a{color:#0b6e2f;font-weight:bold;text-decoration:none}
+canvas{width:100%;height:160px}
+footer{text-align:center;color:#666;padding:20px;font-size:14px}
+</style></head><body>
+<header>
+<div class="logo">DEVI <span>AUTOMATION SOLUTIONS</span></div>
+<h1>🌾 Smart Agriculture Demo</h1>
+<p>Smart Technology. Powerful Solutions. Better Tomorrow.</p>
+<div class="badge">LIVE DEMO • நேரடி டெமோ</div>
+</header>
+<main>
+<p style="text-align:center;font-size:16px">Simulated farm sensors + real Chinnasalem weather.<br>பண்ணை சென்சார் சிமுலேஷன் + சின்னசேலம் உண்மையான வானிலை.</p>
+<div class="grid">
+<div class="card"><div class="icon">🌱</div><div class="v" id="soil">--%</div><div class="l">Soil Moisture<br>மண் ஈரப்பதம்</div><div class="bar"><i id="soilbar" style="width:42%"></i></div></div>
+<div class="card orange"><div class="icon">🌡️</div><div class="v" id="temp">--°C</div><div class="l">Temperature<br>வெப்பநிலை</div></div>
+<div class="card blue"><div class="icon">💧</div><div class="v" id="hum">--%</div><div class="l">Humidity<br>காற்று ஈரப்பதம்</div></div>
+<div class="card blue"><div class="icon">🌧️</div><div class="v" id="rain">-- mm</div><div class="l">Rain Today<br>இன்றைய மழை</div></div>
+<div class="card red"><div class="icon">⚙️</div><div class="v" id="pump">OFF</div><div class="l">Motor Pump<br>மோட்டார்</div></div>
+<div class="card blue"><div class="icon">🛢️</div><div class="v" id="tank">--%</div><div class="l">Water Tank<br>தண்ணீர் தொட்டி</div><div class="bar blue"><i id="tankbar" style="width:68%"></i></div></div>
+</div>
+<div class="panel"><h2>📈 Soil Moisture — Live Chart / மண் ஈரப்பதம் வரைபடம்</h2><canvas id="chart" width="900" height="160"></canvas></div>
+<div class="panel" style="text-align:center"><h2>🎛️ Motor Control / மோட்டார் கட்டுப்பாடு</h2>
+<button onclick="setPump(true)">▶ MOTOR ON</button>
+<button class="off" onclick="setPump(false)">■ MOTOR OFF</button></div>
+<div class="advice" id="advice">Loading…</div>
+<div class="note"><b>Demo only.</b> Full version: real soil sensors, auto motor ON/OFF, dry-run protection, mobile alerts, daily reports — customised after booking.<br>
+<b>டெமோ மட்டும்.</b> முழு பதிப்பு: உண்மையான சென்சார், தானியங்கி மோட்டார், ட்ரை-ரன் பாதுகாப்பு, மொபைல் அலர்ட், தினசரி ரிப்போர்ட் — புக்கிங்கிற்கு பிறகு.<br><br>
+📲 WhatsApp: <a href="https://wa.me/919585816378">+91 95858 16378</a> &nbsp;|&nbsp;
+✈️ <a href="https://t.me/DeviAutomationSolutionsBot">Telegram Bot</a> &nbsp;|&nbsp;
+🌐 <a href="https://devi-automation-solutions.github.io/">devi-automation-solutions.github.io</a></div>
+</main>
+<footer>Er. A. Arivazhagan, B.E. (EEE) • Chinnasalem, Kallakurichi – 606201</footer>
+<script>
+let soil=42,tank=68,pump=false,hist=Array(40).fill(42);
+function draw(){let c=document.getElementById('chart'),x=c.getContext('2d');
+x.clearRect(0,0,900,160);x.strokeStyle='#0b6e2f';x.lineWidth=3;x.beginPath();
+hist.forEach((v,i)=>{let px=i*(900/39),py=150-(v/100)*140;i?x.lineTo(px,py):x.moveTo(px,py);});
+x.stroke();x.lineTo(900,160);x.lineTo(0,160);x.closePath();x.fillStyle='#0b6e2f22';x.fill();}
+function render(){
+ soilEl.textContent=soil.toFixed(0)+'%';tankEl.textContent=tank.toFixed(0)+'%';
+ soilbar.style.width=soil+'%';tankbar.style.width=tank+'%';
+ pumpEl.textContent=pump?'ON':'OFF';pumpEl.style.color=pump?'#0b6e2f':'#c0392b';
+ advice.innerHTML=soil<35?'⚠️ <b>Soil is dry — motor ON recommended.</b><br>மண் உலர்ந்துள்ளது — மோட்டார் போடவும்.'
+ :soil>70?'✅ <b>Soil moisture good — no watering needed. Save water, save EB bill.</b><br>மண் ஈரம் போதும் — தண்ணீர் தேவையில்லை. தண்ணீரும் மின்சாரமும் சேமிப்பு.'
+ :'✅ <b>Soil moisture normal.</b><br>மண் ஈரம் சாதாரண நிலையில் உள்ளது.';
+ draw();}
+const soilEl=document.getElementById('soil'),tankEl=document.getElementById('tank'),
+pumpEl=document.getElementById('pump'),soilbar=document.getElementById('soilbar'),
+tankbar=document.getElementById('tankbar'),advice=document.getElementById('advice');
+function setPump(v){pump=v;render();}
+setInterval(()=>{soil+=pump?0.9:-0.18;tank+=pump?-0.45:0.12;
+soil=Math.max(5,Math.min(95,soil));tank=Math.max(0,Math.min(100,tank));
+hist.push(soil);hist.shift();render();},2000);
+fetch('https://api.open-meteo.com/v1/forecast?latitude=11.65&longitude=78.92&current=temperature_2m,relative_humidity_2m&daily=precipitation_sum&timezone=Asia%2FKolkata')
+.then(r=>r.json()).then(d=>{temp.textContent=d.current.temperature_2m+'°C';
+hum.textContent=d.current.relative_humidity_2m+'%';rain.textContent=d.daily.precipitation_sum[0]+' mm';})
+.catch(()=>{temp.textContent='31°C';hum.textContent='58%';rain.textContent='0 mm';});
+render();
+</script></body></html>
