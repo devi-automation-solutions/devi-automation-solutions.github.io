@@ -13,7 +13,7 @@
 const chat=document.getElementById('chat');
 function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
 add('🙏 வணக்கம்! நான் DAS AI Commercial Agent. விலை, stock, delivery பத்தி கேளுங்க.','bot');
-function reply(q){q=q.toLowerCase();
+function reply(q){q=q.toLowerCase();if(window.DAS_LANG=='en'){if(q.includes('rice')||q.includes('அரிசி'))return 'Rice 1kg Rs.52, 25kg bag Rs.1,250. In stock.';if(q.includes('delivery'))return 'Home delivery available. Free above Rs.500, up to 5km.';if(q.includes('sales'))return 'Today: 42 bills, Rs.18,450 sales. Top item: Copper Wire 1.5 sqmm coil.';if(q.includes('low'))return 'Low stock: MCB 32A (6 pcs), PVC Pipe 20mm (15 pcs). Please reorder.';if(q.includes('profit'))return 'Monthly profit: Rs.1,24,500 (sales Rs.6,80,000).';return 'Thank you! Ask about price, stock, delivery or sales report.'}
 if(q.includes('அரிசி')||q.includes('rice'))return '🌾 அரிசி 1kg ₹52, 25kg bag ₹1,250. Stock இருக்கு ✅';
 if(q.includes('சர்க்கரை')||q.includes('sugar'))return '🍬 சர்க்கரை 1kg ₹45. Stock குறைவா இருக்கு, சீக்கிரம் வாங்குங்க ⚠️';
 if(q.includes('எண்ணெய்')||q.includes('oil'))return '🛢️ எண்ணெய் 1L ₹135. Stock இருக்கு ✅';
@@ -28,10 +28,18 @@ function ask(q){add(q,'user');setTimeout(()=>add(reply(q),'bot'),400)}
 function send(){const i=document.getElementById('q');if(!i.value.trim())return;ask(i.value);i.value=''}
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 </script>
+
 <div id="langToggle" style="position:fixed;top:12px;right:12px;z-index:9999;background:#0a2a5e;border:2px solid #f26a1b;border-radius:999px;padding:6px 14px;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);font-family:system-ui">TA | EN</div>
 <script>
-(function(){var ta=true;var map={'Customer Chat Demo':'வாடிக்கையாளர் Chat Demo','Live Demo':'நேரடி Demo','Send':'அனுப்பு','Today':'இன்று','Bills':'பில்கள்','Sales':'விற்பனை','Low stock':'குறைந்த Stock','Home delivery?':'வீட்டு Delivery?','Monthly profit?':'மாத Profit?'};
-document.getElementById('langToggle').onclick=function(){ta=!ta;this.textContent=ta?'TA | EN':'EN | TA';document.querySelectorAll('h1,h2,h3,h4,p,button,a,span,div').forEach(function(e){if(e.children.length)return;var t=e.textContent.trim();if(!ta&&map[t])e.dataset.en=t,e.textContent=map[t];else if(ta&&e.dataset.en)e.textContent=e.dataset.en;});};
+window.DAS_LANG='ta';
+(function(){var btn=document.getElementById('langToggle');
+var pairs=[['அரிசி விலை?','Rice price?'],['இந்த மாதம் profit எவ்வளவு?','Monthly profit?'],['Monthly profit?','Monthly profit?']];
+btn.onclick=function(){window.DAS_LANG=window.DAS_LANG=='ta'?'en':'ta';btn.textContent=window.DAS_LANG=='ta'?'TA | EN':'EN | TA';
+document.querySelectorAll('.quick button').forEach(function(b){var t=b.textContent.trim();
+if(window.DAS_LANG=='en'){if(t=='அரிசி விலை?')b.textContent='Rice price?';if(t=='Monthly profit?')b.textContent='Monthly profit?';}
+else{if(t=='Rice price?')b.textContent='அரிசி விலை?';}});
+var chat=document.getElementById('chat');if(chat){var d=document.createElement('div');d.className='msg bot';d.textContent=window.DAS_LANG=='en'?'Language changed to English. Ask me anything.':'மொழி Tamil-க்கு மாறிடுச்சு. கேள்வி கேளுங்க.';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+};
 })();
 </script>
 </body></html>
