@@ -20,11 +20,11 @@ if(q.includes('எண்ணெய்')||q.includes('oil'))return '🛢️ எண
 if(q.includes('delivery')||q.includes('டெலிவரி'))return '🚚 Home delivery இருக்கு! ₹500 மேல order-க்கு free delivery, 5km வரை.';
 if(q.includes('மணி')||q.includes('timing')||q.includes('open'))return '🕘 கடை காலை 9 மணி முதல் இரவு 9 மணி வரை, எல்லா நாளும் திறந்திருக்கும்.';
 if(q.includes('bill')||q.includes('பில்'))return '🧾 WhatsApp-லயே bill அனுப்புவோம். Order பண்ணுங்க!';
-if(q.includes('sales report'))return '📊 Today: 42 bills, ₹18,450 sales. Top item: Copper Wire 1.5 sqmm coil.';
-if(q.includes('low in stock'))return '⚠️ Low stock: MCB 32A (6 pcs), PVC Pipe 20mm (15 pcs). Reorder செய்யவும்.';
+if(q.includes('sales'))return '📊 இன்று: 42 bills, ₹18,450 விற்பனை. Top item: Copper Wire 1.5 sqmm coil.';
+if(q.includes('low'))return '⚠️ Low stock: MCB 32A (6 pcs), PVC Pipe 20mm (15 pcs). Reorder செய்யவும்.';
 if(q.includes('profit'))return '💰 இந்த மாதம் profit: ₹1,24,500 (sales ₹6,80,000).';
 return 'நன்றி! இந்த demo-ல அரிசி, சர்க்கரை, எண்ணெய் விலை, delivery, timing கேட்கலாம். Real version-ல உங்க கடையின் எல்லா பொருளும் வரும்.'}
-function ask(q){if(window.DAS_LANG=='en'){q=q.replace('அரிசி விலை என்ன?','What is rice price?').replace('Home delivery இருக்கா?','Is home delivery available?').replace('இந்த மாதம் profit எவ்வளவு?','What is monthly profit?')}add(q,'user');setTimeout(()=>add(reply(q),'bot'),400)}
+function ask(q){var en=window.DAS_LANG=='en';var m={'அரிசி விலை என்ன?':'What is rice price?','Home delivery இருக்கா?':'Is home delivery available?','இந்த மாதம் profit எவ்வளவு?':'What is monthly profit?','What is todays sales report?':'இன்றைய sales report என்ன?','Which products are low in stock?':'எந்த products low stock-ல இருக்கு?'};if(en&&m[q])q=m[q];if(!en){for(var k in m)if(m[k]==q)q=k}add(q,'user');setTimeout(()=>add(reply(q),'bot'),400)}
 function send(){const i=document.getElementById('q');if(!i.value.trim())return;ask(i.value);i.value=''}
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 </script>
