@@ -24,7 +24,7 @@ if(q.includes('sales'))return '📊 இன்று: 42 bills, ₹18,450 வி�
 if(q.includes('low'))return '⚠️ Low stock: MCB 32A (6 pcs), PVC Pipe 20mm (15 pcs). Reorder செய்யவும்.';
 if(q.includes('profit'))return '💰 இந்த மாதம் profit: ₹1,24,500 (sales ₹6,80,000).';
 return 'நன்றி! இந்த demo-ல அரிசி, சர்க்கரை, எண்ணெய் விலை, delivery, timing கேட்கலாம். Real version-ல உங்க கடையின் எல்லா பொருளும் வரும்.'}
-function ask(q){var en=window.DAS_LANG=='en';var m={'அரிசி விலை என்ன?':'What is rice price?','Home delivery இருக்கா?':'Is home delivery available?','இந்த மாதம் profit எவ்வளவு?':'What is monthly profit?','What is todays sales report?':'இன்றைய sales report என்ன?','Which products are low in stock?':'எந்த products low stock-ல இருக்கு?'};if(en&&m[q])q=m[q];if(!en){for(var k in m)if(m[k]==q)q=k}add(q,'user');setTimeout(()=>add(reply(q),'bot'),400)}
+function ask(q){var en=window.DAS_LANG=='en';var ta={'What is rice price?':'அரிசி விலை என்ன?','Is home delivery available?':'Home delivery இருக்கா?','What is monthly profit?':'இந்த மாதம் profit எவ்வளவு?','What is todays sales report?':'இன்றைய sales report என்ன?','Which products are low in stock?':'எந்த products low stock-ல இருக்கு?'};var eg={};for(var k in ta)eg[ta[k]]=k;if(en&&eg[q])q=eg[q];if(!en&&ta[q])q=ta[q];add(q,'user');setTimeout(()=>add(reply(q),'bot'),400)}
 function send(){const i=document.getElementById('q');if(!i.value.trim())return;ask(i.value);i.value=''}
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 </script>
