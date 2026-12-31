@@ -954,5 +954,53 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a|
 if(h.indexOf('wa.me')>-1)n='click-whatsapp';else if(h.indexOf('t.me')>-1)n='click-telegram';else if(h.indexOf('billing-demo')>-1)n='click-billing-demo';else if(h.indexOf('demo.html')>-1)n='click-machine-demo';else if(h.indexOf('tel:')===0)n='click-call';else if(h.indexOf('youtube')>-1)n='click-youtube';
 if(n)goatcounter.count({path:n,event:true});});
 </script>
+
+<!-- DAS Festival Greeting: shows only on festival day, India time 00:00-23:59 -->
+<style>
+#das-festival{position:fixed;top:78px;right:16px;z-index:999;display:none;align-items:center;gap:11px;max-width:min(92vw,430px);background:rgba(255,255,255,.97);color:#0b2a5b;border:2px solid #f5b301;border-radius:999px;padding:10px 18px 10px 12px;box-shadow:0 10px 32px rgba(0,0,0,.35);font-family:inherit;overflow:hidden;animation:dasFestIn .7s cubic-bezier(.2,.9,.3,1.2) both}
+#das-festival .fi{flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ffd54a,#f06423);display:flex;align-items:center;justify-content:center;font-size:24px;animation:dasFestBounce 1.8s ease-in-out infinite}
+#das-festival .fe{font-weight:800;font-size:16px;line-height:1.15;white-space:nowrap}
+#das-festival .ft{font-size:13.5px;color:#555;line-height:1.25;white-space:nowrap}
+#das-festival::after{content:"";position:absolute;top:0;bottom:0;width:55px;background:linear-gradient(105deg,transparent,rgba(255,240,180,.75),transparent);animation:dasFestShine 3.2s ease-in-out infinite}
+.das-spark{position:fixed;z-index:998;width:7px;height:7px;border-radius:50%;background:#ffd54a;pointer-events:none;animation:dasSpark 2.4s ease-out infinite}
+@keyframes dasFestIn{from{transform:translateY(-24px) scale(.92);opacity:0}to{transform:none;opacity:1}}
+@keyframes dasFestBounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
+@keyframes dasFestShine{0%{left:-70px}55%,100%{left:110%}}
+@keyframes dasSpark{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-64px) scale(.2);opacity:0}}
+@media(max-width:640px){#das-festival{top:66px;right:10px;padding:8px 14px 8px 9px}#das-festival .fi{width:38px;height:38px;font-size:20px}#das-festival .fe{font-size:14px}#das-festival .ft{font-size:12px}}
+</style>
+<div id="das-festival" role="status"><span class="fi" id="das-fi">🎆</span><span><span class="fe" id="das-fe"></span><br><span class="ft" id="das-ft"></span></span></div>
+<script>
+(function(){
+var F={"01-01":["🎆","Happy New Year {Y}","இனிய புத்தாண்டு வாழ்த்துகள்"],
+"01-14":["🌾","Happy Bhogi","இனிய போகி வாழ்த்துகள்"],
+"01-15":["🏺","Happy Thai Pongal","இனிய தைப்பொங்கல் வாழ்த்துகள்"],
+"01-16":["🐂","Happy Mattu Pongal","இனிய மாட்டுப் பொங்கல் வாழ்த்துகள்"],
+"01-17":["☀️","Happy Kaanum Pongal","இனிய காணும் பொங்கல் வாழ்த்துகள்"],
+"04-14":["🌸","Happy Tamil New Year","இனிய தமிழ்ப் புத்தாண்டு வாழ்த்துகள்"],
+"12-25":["🎄","Merry Christmas","இனிய கிறிஸ்துமஸ் வாழ்த்துகள்"]};
+/* Variable-date festivals by year (Tamil Nadu); add next year table each December */
+var Y={2027:{"03-10":["🌙","Eid Mubarak","இனிய ரம்ஜான் வாழ்த்துகள்"],
+"09-04":["🐘","Happy Vinayagar Chaturthi","இனிய விநாயகர் சதுர்த்தி வாழ்த்துகள்"],
+"10-08":["🪔","Happy Ayudha Pooja","இனிய ஆயுத பூஜை வாழ்த்துகள்"],
+"10-09":["🏹","Happy Vijayadashami","இனிய விஜயதசமி வாழ்த்துகள்"],
+"10-28":["🪔","Happy Diwali","இனிய தீபாவளி வாழ்த்துகள்"]}};
+function ist(){return new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kolkata"}))}
+function show(){
+ var d=ist(),y=d.getFullYear(),k=("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+ var f=(Y[y]&&Y[y][k])||F[k],box=document.getElementById("das-festival");
+ document.querySelectorAll(".das-spark").forEach(function(e){e.remove()});
+ if(!f){box.style.display="none";return}
+ document.getElementById("das-fi").textContent=f[0];
+ document.getElementById("das-fe").textContent=f[1].replace("{Y}",y);
+ document.getElementById("das-ft").textContent=f[2];
+ box.style.display="flex";
+ for(var i=0;i<16;i++){var s=document.createElement("span");s.className="das-spark";
+  s.style.right=(18+Math.random()*330)+"px";s.style.top=(128+Math.random()*26)+"px";
+  s.style.animationDelay=(Math.random()*2)+"s";document.body.appendChild(s)}
+}
+show();setInterval(show,60000);
+})();
+</script>
 </body>
 </html>
