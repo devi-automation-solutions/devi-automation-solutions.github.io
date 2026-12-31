@@ -23,13 +23,14 @@
   .viewport{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#87b7d9;min-height:560px}
   #scene{position:absolute;inset:0}
   #scene canvas{display:block;width:100%;height:100%;touch-action:none;transition:filter .5s}
-  .brand{position:absolute;left:14px;top:14px;z-index:3;background:rgba(8,20,38,.82);
-    border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 14px;backdrop-filter:blur(6px);max-width:min(460px,86%)}
+  .brand{position:static;background:var(--panel);
+    border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:12px;
+    display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
   .brand .das{display:flex;align-items:center;gap:10px}
   .mark{width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,var(--orange),#ffb03a);
     display:grid;place-items:center;font-weight:900;color:#14100a;font-size:15px;letter-spacing:.5px;flex:none}
   .brand h1{font-size:19px;line-height:1.15;margin:0}
-  .brand p{margin:3px 0 0;color:#cfe2f5;font-size:12.5px;line-height:1.45}
+  .brand p{margin:0;color:#cfe2f5;font-size:12.5px;line-height:1.45;flex:1 1 340px;max-width:640px}
   .brand .tag{color:var(--green);font-weight:700;font-size:11px;letter-spacing:.6px}
   .hud{position:absolute;right:14px;top:14px;z-index:3;text-align:right;background:rgba(8,20,38,.82);
     border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:9px 13px;backdrop-filter:blur(6px)}
@@ -109,10 +110,10 @@
   @media (max-width:560px){
     .wrap{padding:10px}
     .viewport{min-height:54svh;border-radius:13px}
-    .brand{left:10px;top:10px;padding:8px 11px;max-width:calc(100% - 118px)}
+    .brand{padding:10px 12px;margin-bottom:10px}
     .brand h1{font-size:14.5px}
     .brand .tag{font-size:9px;letter-spacing:.3px}
-    .brand p{display:none}
+    .brand p{font-size:11.5px;flex-basis:100%}
     .mark{width:32px;height:32px;font-size:13px}
     .hud{right:10px;top:10px;padding:7px 10px}
     .hud .pct{font-size:23px}
@@ -134,19 +135,19 @@
       <button id="langEn" type="button" aria-pressed="false">English</button>
     </div>
   </div>
+    <div class="brand">
+      <div class="das">
+        <div class="mark">DAS</div>
+        <div>
+          <h1>DEVI Automation Solutions</h1>
+          <div class="tag">SMART TECHNOLOGY. POWERFUL SOLUTIONS. BETTER TOMORROW.</div>
+        </div>
+      </div>
+      <p data-i18n="brandP">Robot 1 box-ஐ pick பண்ணி conveyor-ல் வைக்கும், belt sync-ல் நகரும், Robot 2 pallet-ல் store பண்ணும், AGV pallet-ஐ load பண்ணி dispatch-க்கு எடுத்துப் போகும்.</p>
+    </div>
   <div class="stage">
     <section class="viewport" aria-label="3D factory demo">
       <div id="scene"></div>
-      <div class="brand">
-        <div class="das">
-          <div class="mark">DAS</div>
-          <div>
-            <h1>DEVI Automation Solutions</h1>
-            <div class="tag">SMART TECHNOLOGY. POWERFUL SOLUTIONS. BETTER TOMORROW.</div>
-          </div>
-        </div>
-        <p data-i18n="brandP">Robot 1 box-ஐ pick பண்ணி conveyor-ல் வைக்கும், belt sync-ல் நகரும், Robot 2 pallet-ல் store பண்ணும், AGV pallet-ஐ load பண்ணி dispatch-க்கு எடுத்துப் போகும்.</p>
-      </div>
       <div class="hud" aria-live="polite">
         <div class="pct" id="pct">0%</div>
         <div class="lbl" data-i18n="hudLbl">Realistic அளவு</div>
