@@ -1,0 +1,63 @@
+<!doctype html><html lang="ta"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DAS Festival Greeting Preview</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#071a3a;color:#fff}
+.hero{position:relative;min-height:520px;padding:48px;overflow:hidden;background:radial-gradient(circle at 85% 15%,#123d7a,#071a3a 60%)}
+h1{font-size:52px;line-height:1.05;margin:40px 0 16px}.green{color:#35d653}
+.logo{position:absolute;right:48px;bottom:70px;background:#fff;color:#0b2a5b;border-radius:18px;padding:28px 36px;font-size:42px;font-weight:800}
+.logo span{color:#f06423}
+#festival{position:absolute;top:22px;right:22px;z-index:5;display:none;align-items:center;gap:10px;background:rgba(255,255,255,.96);color:#0b2a5b;border:2px solid #f5b301;border-radius:999px;padding:10px 16px;box-shadow:0 8px 28px rgba(0,0,0,.35);font-weight:700;animation:pop .6s ease both}
+#festival .icon{font-size:26px;animation:bounce 1.6s ease-in-out infinite}
+#festival small{display:block;color:#555;font-weight:600}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffd54a;animation:spark 1.8s ease-out infinite}
+@keyframes pop{from{transform:translateY(-18px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes spark{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-70px) scale(.2);opacity:0}}
+.controls{padding:20px 48px;background:#fff;color:#123}.controls button{margin:4px;padding:9px 13px;border-radius:999px;border:1px solid #0b2a5b;background:#fff;cursor:pointer}
+.note{color:#555}
+@media(max-width:700px){.hero{padding:24px}h1{font-size:36px}.logo{right:24px;bottom:36px;font-size:30px}#festival{top:12px;right:12px;max-width:78vw}}
+</style></head><body>
+<section class="hero">
+<div id="festival"><span class="icon" id="ficon">🎉</span><span><span id="ftitle"></span><small id="fsub"></small></span></div>
+<h1>SMART TECHNOLOGY.<br>POWERFUL SOLUTIONS.<br><span class="green">BETTER TOMORROW.</span></h1>
+<p>Industrial automation, AI &amp; IIoT solutions.</p>
+<div class="logo">DEVI<br><small style="font-size:16px">AUTOMATION <span>SOLUTIONS</span></small></div>
+</section>
+<div class="controls"><b>Preview — ஒவ்வொரு 5 seconds-க்கும் festival badge மாறும். Test:</b> <span id="buttons"></span>
+<p class="note">Live website-ல இந்த buttons இருக்காது. India date 00:00–23:59 மட்டும் badge தானா வரும், அப்புறம் தானா மறையும். Year number dynamic.</p></div>
+<script>
+// Festival dates: fixed dates repeat yearly. Lunar festivals listed by year; update table yearly.
+const F={
+"01-01":{icon:"🎆",en:"Happy New Year {Y}",ta:"இனிய புத்தாண்டு வாழ்த்துகள்"},
+"01-14":{icon:"🌾",en:"Happy Bhogi",ta:"இனிய போகி வாழ்த்துகள்"},
+"01-15":{icon:"🏺",en:"Happy Thai Pongal",ta:"இனிய தைப்பொங்கல் வாழ்த்துகள்"},
+"01-16":{icon:"🐂",en:"Happy Mattu Pongal",ta:"இனிய மாட்டுப் பொங்கல் வாழ்த்துகள்"},
+"01-17":{icon:"☀️",en:"Happy Kaanum Pongal",ta:"இனிய காணும் பொங்கல் வாழ்த்துகள்"},
+"04-14":{icon:"🌸",en:"Happy Tamil New Year",ta:"இனிய தமிழ்ப் புத்தாண்டு வாழ்த்துகள்"},
+"12-25":{icon:"🎄",en:"Merry Christmas",ta:"இனிய கிறிஸ்துமஸ் வாழ்த்துகள்"}
+};
+// Lunar / variable festivals by year (verify each year before season)
+const Y={
+2027:{"03-10":{icon:"🌙",en:"Eid Mubarak",ta:"இனிய ரம்ஜான் வாழ்த்துகள்"},
+"09-04":{icon:"🐘",en:"Happy Vinayagar Chaturthi",ta:"இனிய விநாயகர் சதுர்த்தி வாழ்த்துகள்"},
+"10-08":{icon:"🪔",en:"Happy Ayudha Pooja",ta:"இனிய ஆயுத பூஜை வாழ்த்துகள்"},
+"10-09":{icon:"🏹",en:"Happy Vijayadashami",ta:"இனிய விஜயதசமி வாழ்த்துகள்"},
+"10-28":{icon:"🪔",en:"Happy Diwali",ta:"இனிய தீபாவளி வாழ்த்துகள்"}}
+};
+function istNow(){return new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kolkata"}))}
+function show(d){
+ const y=d.getFullYear(),k=String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ const f=(Y[y]&&Y[y][k])||F[k],box=document.getElementById("festival");
+ document.querySelectorAll(".spark").forEach(e=>e.remove());
+ if(!f){box.style.display="none";return}
+ document.getElementById("ficon").textContent=f.icon;
+ document.getElementById("ftitle").textContent=f.en.replace("{Y}",y);
+ document.getElementById("fsub").textContent=f.ta;
+ box.style.display="flex";
+ for(let i=0;i<14;i++){let s=document.createElement("span");s.className="spark";s.style.right=(20+Math.random()*220)+"px";s.style.top=(55+Math.random()*30)+"px";s.style.animationDelay=(Math.random()*1.4)+"s";document.querySelector(".hero").appendChild(s)}
+}
+let idx=0; const cycle=["2027-01-01","2027-01-14","2027-01-15","2027-01-16","2027-01-17","2027-04-14","2027-03-10","2027-09-04","2027-10-08","2027-10-09","2027-10-28","2027-12-25"];
+function tick(){show(new Date(cycle[idx%cycle.length]+"T12:00:00"));idx++} tick(); setInterval(tick,5000);
+// Preview-only buttons
+const tests=[["New Year","2027-01-01"],["Bhogi","2027-01-14"],["Pongal","2027-01-15"],["Mattu Pongal","2027-01-16"],["Tamil New Year","2027-04-14"],["Ramzan","2027-03-10"],["Vinayagar","2027-09-04"],["Ayudha Pooja","2027-10-08"],["Diwali","2027-10-28"],["Christmas","2027-12-25"],["Normal day","2027-06-10"]];
+tests.forEach(([n,d])=>{let b=document.createElement("button");b.textContent=n;b.onclick=()=>show(new Date(d+"T12:00:00"));document.getElementById("buttons").appendChild(b)});
+</script></body></html>
